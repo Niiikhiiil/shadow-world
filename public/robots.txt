@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shadow-world-app.netlify.app/sitemap.xml

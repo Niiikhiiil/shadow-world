@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Build and Explore a 3D Maze | Shadow-World</title>
+    <meta
+      name="description"
+      content="Learn to draw walls and shapes, place lights, and guide a player through a 3D maze using the Architect and Explorer controls in Shadow-World."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#070b10" />
+    <link rel="canonical" href="https://shadow-world-app.netlify.app/guide/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shadow-World" />
+    <meta
+      property="og:title"
+      content="How to Build and Explore a 3D Maze | Shadow-World"
+    />
+    <meta
+      property="og:description"
+      content="Learn to draw walls and shapes, place lights, and guide a player through a 3D maze using the Architect and Explorer controls in Shadow-World."
+    />
+    <meta
+      property="og:url"
+      content="https://shadow-world-app.netlify.app/guide/"
+    />
+    <meta
+      property="og:image"
+      content="https://shadow-world-app.netlify.app/shadow-world.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Shadow-World maze builder with cyan walls and a glowing vortex on a 3D grid"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="How to Build and Explore a 3D Maze | Shadow-World"
+    />
+    <meta
+      name="twitter:description"
+      content="Learn to draw walls and shapes, place lights, and guide a player through a 3D maze using the Architect and Explorer controls in Shadow-World."
+    />
+    <meta
+      name="twitter:image"
+      content="https://shadow-world-app.netlify.app/shadow-world.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Shadow-World maze builder with cyan walls and a glowing vortex on a 3D grid"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "How to Build and Explore a 3D Maze | Shadow-World",
+        "url": "https://shadow-world-app.netlify.app/guide/",
+        "description": "Learn to draw walls and shapes, place lights, and guide a player through a 3D maze using the Architect and Explorer controls in Shadow-World.",
+        "image": "https://shadow-world-app.netlify.app/shadow-world.png",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Shadow-World",
+          "url": "https://shadow-world-app.netlify.app/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <style>
+      body {
+        background: #070b10;
+        color: #c0d2df;
+        font: 17px/1.65 system-ui;
+        margin: 0 auto;
+        padding: clamp(24px, 6vw, 72px);
+        max-width: 720px;
+      }
+      a {
+        color: #53edff;
+        text-underline-offset: 4px;
+      }
+      h1,
+      h2,
+      strong {
+        color: #eff7ff;
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 64px);
+        letter-spacing: -0.05em;
+      }
+      h2 {
+        margin-top: 1.6em;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      aside {
+        border-left: 3px solid #53edff;
+        background: #101c26;
+        padding: 16px;
+      }
+    </style>
+    <main>
+      <a href="/">Shadow-World</a> / Player guide
+      <h1>Build your first 3D maze</h1>
+      <p>
+        Open <a href="/#Split">split screen</a> to draw the maze on a 2D
+        blueprint and walk through it in first person. The green dot marks the
+        Explorer. The shaded cone shows which way you face.
+      </p>
+      <h2>Make a path to a beacon</h2>
+      <ol>
+        <li>
+          Open the Architect's <strong>Wall</strong> menu and choose
+          <strong>Clear scene</strong>. Press Undo if you want the sample back.
+        </li>
+        <li>
+          Draw two parallel walls ahead of the green dot. Leave at least two
+          grid squares between them. Add a short wall across one end, leaving a
+          gap for a turn.
+        </li>
+        <li>
+          Open the color controls and choose Amber. Select
+          <strong>Beacon</strong> and tap beyond the turn. Try to reach the
+          light without looking at the map.
+        </li>
+        <li>
+          Use <strong>Move</strong> to drag a wall if the path feels too narrow.
+          Select <strong>Sketch</strong> to draw a winding path. A circle or
+          room forms a closed wall, so keep the player outside unless you want
+          to enclose them.
+        </li>
+      </ol>
+      <h2>Explore on desktop or mobile</h2>
+      <p>
+        Use WASD to move and drag the 3D view to look around. On touchscreens,
+        move with the joystick and swipe outside it to turn. Use the plus and
+        minus buttons to zoom the blueprint.
+      </p>
+      <h2>Play together in two browser tabs</h2>
+      <p>
+        Open the
+        <a href="/#Architect" target="_blank" rel="noopener">Architect</a> and
+        <a href="/#Explorer" target="_blank" rel="noopener">Explorer</a> in
+        separate tabs of the same browser profile on one device. Place the
+        windows side by side. The Architect can select the radio icon and tap
+        the map to send a glowing ring toward the next turn.
+      </p>
+      <aside>
+        Keep a game tab open while you build. Closing all game tabs resets the
+        world. Separate devices do not sync automatically.
+      </aside>
+      <p><a href="/#Split">Start building in split screen &rarr;</a></p>
+    </main>
+  </body>
+</html>

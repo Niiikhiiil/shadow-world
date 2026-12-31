@@ -1,0 +1,480 @@
+﻿@import "tailwindcss";
+:root {
+  --cyan: #53edff;
+  color: #eff7ff;
+  font:
+    14px "IBM Plex Mono",
+    monospace;
+  background: #070b10;
+}
+main {
+  height: 100dvh;
+  width: 100dvw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+button {
+  cursor: pointer;
+  transition: 0.18s;
+}
+button:hover {
+  color: var(--cyan);
+  background: #143340;
+}
+header,
+footer {
+  padding: 0 4.3vw;
+  flex: none;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  z-index: 2;
+  background: #080d13;
+}
+header {
+  height: 76px;
+  border-bottom: 1px solid #202931;
+}
+.brand {
+  font: 700 17px "Space Grotesk";
+  letter-spacing: 0.06em;
+}
+.status {
+  color: #b5c6d0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+i {
+  background: #64f9bc;
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 10px #50ffb8;
+  border-radius: 50%;
+}
+footer {
+  color: #80939f;
+  height: 56px;
+  border-top: 1px solid #202931;
+}
+footer svg {
+  color: var(--cyan);
+}
+article {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 74% 48%, #0a202d, transparent 55%),
+    linear-gradient(#12202b52 1px, transparent 1px),
+    linear-gradient(90deg, #12202b52 1px, transparent 1px);
+  background-size:
+    auto,
+    56px 56px,
+    56px 56px;
+}
+.model {
+  position: absolute;
+  width: min(64vw, 113dvh);
+  right: -1vw;
+  top: 50%;
+  transform: translateY(-50%);
+  mask-image: radial-gradient(ellipse, #000 62%, transparent 74%);
+}
+.copy {
+  margin-left: 8vw;
+  position: relative;
+}
+.eyebrow {
+  letter-spacing: 0.19em;
+  font-size: 11px;
+  color: var(--cyan);
+}
+b {
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+h1 {
+  font: 700 min(8.45vw, 13dvh)/0.86 "Space Grotesk";
+  letter-spacing: -0.055em;
+  margin: 3.3dvh 0;
+}
+em {
+  font-style: normal;
+  color: var(--cyan);
+}
+p {
+  font: clamp(15px, 1.2vw, 20px)/1.6 Arial;
+  color: #a6b5c1;
+}
+.actions {
+  margin-top: 4dvh;
+  display: grid;
+  gap: 12px;
+  width: min(354px, 36vw);
+}
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 19px;
+  height: clamp(44px, 6.7dvh, 59px);
+  font: 700 16px "Space Grotesk";
+  border: 1px solid #33414e;
+  background: #0e151ef2;
+  border-radius: 6px;
+}
+.actions svg:last-child {
+  margin-left: auto;
+}
+.actions button:first-child {
+  background: var(--cyan);
+  color: #041319;
+  border-color: var(--cyan);
+}
+.actions button:hover {
+  transform: translateX(4px);
+  border-color: var(--cyan);
+  filter: brightness(1.12);
+}
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+section {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #0b0e14;
+  touch-action: none;
+}
+section + section {
+  border: 1px solid #394955;
+}
+label,
+small,
+.zoom {
+  position: absolute;
+  background: #080e16e8;
+  border: 1px solid #293947;
+  border-radius: 5px;
+  display: flex;
+  left: 15px;
+}
+label,
+small {
+  padding: 8px 12px;
+  pointer-events: none;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+label {
+  top: 15px;
+  color: var(--cyan);
+}
+small {
+  bottom: 16px;
+}
+
+.zoom {
+  bottom: 16px;
+  right: 14px;
+  left: auto;
+}
+.zoom button,
+nav button {
+  padding: 11px;
+}
+.active {
+  color: var(--cyan);
+  background: #133441;
+}
+.stick {
+  display: none;
+}
+@media (pointer: coarse) {
+  .stick {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 26px;
+    left: 24px;
+    border-radius: 50%;
+    border: 1px solid #fff7;
+    background: #fff1;
+    width: 94px;
+    height: 94px;
+  }
+  .stick:after {
+    content: "";
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff7;
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+  section:has(.stick) small {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    height: 56px;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  .status,
+  footer {
+    font-size: 9px;
+  }
+  footer {
+    height: 38px;
+  }
+  header:has(nav) .brand span,
+  header:has(nav) .status {
+    display: none;
+  }
+  nav button {
+    padding: 8px;
+  }
+  .workspace {
+    flex-direction: column;
+  }
+  .zoom button {
+    padding: 8px;
+  }
+  small {
+    font-size: 9px;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  article {
+    align-items: flex-end;
+    padding-bottom: 4dvh;
+  }
+  .model {
+    width: 100vw;
+    right: 0;
+    top: 22%;
+    max-height: 45dvh;
+    object-fit: contain;
+  }
+  .copy {
+    margin-left: 7vw;
+    width: 86vw;
+  }
+  h1 {
+    font-size: min(15vw, 8dvh);
+    margin: 2dvh 0;
+  }
+  .eyebrow {
+    font-size: 9px;
+    text-shadow: 0 1px 4px black;
+  }
+  .actions {
+    width: 100%;
+    gap: 8px;
+    margin-top: 2.5dvh;
+  }
+  .actions button {
+    height: 6dvh;
+    font-size: 15px;
+  }
+  p {
+    font-size: 14px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  header {
+    height: 44px;
+  }
+  footer {
+    display: none;
+  }
+  .actions {
+    gap: 5px;
+  }
+  .actions button {
+    height: 35px;
+    font-size: 13px;
+  }
+  .copy {
+    margin-left: 4vw;
+  }
+  h1 {
+    font-size: 11dvh;
+    margin: 2dvh 0;
+  }
+  p {
+    font-size: 12px;
+  }
+  .workspace {
+    flex-direction: row;
+  }
+}
+.blueprint {
+  container-type: size;
+}
+.editorBar,
+.toolMenu {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 3;
+  border-radius: 10px;
+  border: 1px solid #344453;
+  background: #0b121cf7;
+  box-shadow: 0 6px 24px #0005;
+  font-size: 12px;
+}
+.editorBar {
+  display: flex;
+  padding: 4px;
+  gap: 2px;
+}
+.editorBar button,
+.toolMenu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  min-height: 36px;
+  min-width: 38px;
+}
+.editorBar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.editorBar span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.editorBar .choose,
+.done {
+  padding: 0 10px;
+  color: #071218;
+  background: var(--cyan);
+  font-weight: 700;
+}
+.dismiss {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.dismiss:hover {
+  background: #02060d44;
+}
+.toolMenu {
+  top: 65px;
+  width: min(306px, 100% - 24px);
+  max-height: calc(100% - 74px);
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 12px;
+}
+.toolMenu h3 {
+  color: #95afc4;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 4px 0 7px;
+}
+.toolGrid,
+.swatches,
+.sceneActions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.toolGrid button {
+  flex-direction: column;
+  font-size: 11px;
+  background: #141f2b;
+  padding: 7px 0;
+}
+.toolGrid button.active,
+.toolGrid button:hover {
+  color: var(--cyan);
+  background: #153747;
+}
+.sceneActions {
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-top: 1px solid #26384b;
+  padding-top: 6px;
+}
+.sceneActions button:last-child {
+  color: #ff869c;
+}
+.swatches {
+  grid-template-columns: repeat(5, 1fr);
+  color: #050a12;
+}
+.toolMenu .snap {
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.snap strong {
+  color: var(--cyan);
+}
+.done {
+  width: 100%;
+}
+.blueprint small span {
+  color: var(--cyan);
+  white-space: pre;
+}
+@container (max-width:420px) {
+  .editorBar {
+    left: 6px;
+    top: 6px;
+  }
+  .editorBar button {
+    min-width: 34px;
+  }
+  .blueprint small {
+    left: 6px;
+    bottom: 6px;
+    padding: 7px;
+    letter-spacing: 0;
+  }
+  .zoom {
+    right: 6px;
+    bottom: 6px;
+  }
+  .zoom button {
+    padding: 7px;
+  }
+}
+@container (max-height:440px) {
+  .toolGrid button {
+    font-size: 10px;
+    gap: 3px;
+    padding: 4px 0;
+  }
+  .toolMenu {
+    top: 56px;
+    max-height: calc(100% - 60px);
+    padding: 8px;
+  }
+  .toolGrid {
+    margin-bottom: 5px;
+  }
+}
+.editorBar button[title="Style and grid"] {
+  padding-inline: 10px;
+}
+.blueprint:has(.toolMenu) :is(small, .zoom) {
+  visibility: hidden;
+}
